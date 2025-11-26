@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+       body {
+    background-color: #ffafbd; /* Solid color fallback */
+    background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+        .game-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 5px solid #ff6b8b;
+        }
+
+        h1 {
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 0 #ffdae0;
+        }
+
+        .player-section {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 15px;
+            background-color: #f8f9fa;
+            border: 3px dashed #a5d8ff;
+        }
+
+        h2 {
+            color: #4dabf7;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        input {
+            padding: 12px;
+            font-size: 1.2rem;
+            border: 3px solid #ffd166;
+            border-radius: 10px;
+            width: 80%;
+            margin: 10px 0;
+            text-align: center;
+            background-color: #fffffc;
+        }
+
+        button {
+            background-color: #4dabf7;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #3b8fd9;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 #3b8fd9;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #3b8fd9;
+        }
+
+        .yes-btn {
+            background-color: #51cf66;
+            box-shadow: 0 4px 0 #40a955;
+        }
+
+        .yes-btn:hover {
+            box-shadow: 0 6px 0 #40a955;
+        }
+
+        .yes-btn:active {
+            box-shadow: 0 2px 0 #40a955;
+        }
+
+        .no-btn {
+            background-color: #ff6b6b;
+            box-shadow: 0 4px 0 #e03131;
+        }
+
+        .no-btn:hover {
+            box-shadow: 0 6px 0 #e03131;
+        }
+
+        .no-btn:active {
+            box-shadow: 0 2px 0 #e03131;
+        }
+
+        .message {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .success {
+            background-color: #d3f9d8;
+            color: #2b8a3e;
+            border: 3px solid #51cf66;
+        }
+
+        .error {
+            background-color: #ffe3e3;
+            color: #c92a2a;
+            border: 3px solid #ff6b6b;
+        }
+
+        .info {
+            background-color: #e7f5ff;
+            color: #1971c2;
+            border: 3px solid #4dabf7;
+        }
+
+        .attempts {
+            font-size: 1.5rem;
+            color: #ff6b8b;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .emoji {
+            font-size: 2rem;
+            margin: 0 5px;
+        }
+
+        .instructions {
+            background-color: #fff9db;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 3px solid #ffd43b;
+        }
+
+        .instructions h3 {
+            color: #e67700;
+            margin-bottom: 10px;
+        }
+
+        .instructions p {
+            margin: 5px 0;
+            color: #5c3c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1><span class="emoji">🔢</span> Number Guessing Game <span class="emoji">🎮</span></h1>
+        
+        <div class="instructions">
+            <h3><span class="emoji">📋</span> How to Play</h3>
+            <p>1. Player 1 enters a secret number between 1-10</p>
+            <p>2. Player 2 tries to guess the number</p>
+            <p>3. Keep guessing until you get it right!</p>
+        </div>
+
+        <div id="player1-section" class="player-section">
+            <h2><span class="emoji">👤</span> Player 1</h2>
+            <p>Enter a secret number between 1 and 10</p>
+            <input type="number" id="secret-number" min="1" max="10" placeholder="Enter number (1-10)">
+            <br>
+            <button id="set-number">Set Secret Number <span class="emoji">🤫</span></button>
+        </div>
+
+        <div id="player2-section" class="player-section hidden">
+            <h2><span class="emoji">👤</span> Player 2</h2>
+            <p>Try to guess the secret number!</p>
+            <input type="number" id="guess" min="1" max="10" placeholder="Your guess (1-10)">
+            <br>
+            <button id="submit-guess">Guess <span class="emoji">🤔</span></button>
+        </div>
+
+        <div id="message" class="message hidden"></div>
+        
+        <div id="attempts" class="attempts hidden"></div>
+
+        <div id="restart-section" class="hidden">
+            <button id="restart-yes" class="yes-btn">Play Again <span class="emoji">🔄</span></button>
+            <button id="restart-no" class="no-btn">Exit Game <span class="emoji">🚪</span></button>
+        </div>
+
+        <div id="try-again-section" class="hidden">
+            <button id="try-again-yes" class="yes-btn">Try Again <span class="emoji">🎯</span></button>
+            <button id="try-again-no" class="no-btn">Restart Game <span class="emoji">🔄</span></button>
+        </div>
+    </div>
+
+    <script>
+        // Game state variables
+        let secretNumber;
+        let attempts = 0;
+        let gameActive = true;
+
+        // DOM elements
+        const player1Section = document.getElementById('player1-section');
+        const player2Section = document.getElementById('player2-section');
+        const messageDiv = document.getElementById('message');
+        const attemptsDiv = document.getElementById('attempts');
+        const restartSection = document.getElementById('restart-section');
+        const tryAgainSection = document.getElementById('try-again-section');
+
+        // Buttons
+        const setNumberBtn = document.getElementById('set-number');
+        const submitGuessBtn = document.getElementById('submit-guess');
+        const restartYesBtn = document.getElementById('restart-yes');
+        const restartNoBtn = document.getElementById('restart-no');
+        const tryAgainYesBtn = document.getElementById('try-again-yes');
+        const tryAgainNoBtn = document.getElementById('try-again-no');
+
+        // Input fields
+        const secretNumberInput = document.getElementById('secret-number');
+        const guessInput = document.getElementById('guess');
+
+        // Set the secret number
+        setNumberBtn.addEventListener('click', () => {
+            const number = parseInt(secretNumberInput.value);
+            
+            if (isNaN(number) || number < 1 || number > 10) {
+                showMessage("Wrong input! Please enter a number between 1 and 10.", "error");
+                return;
+            }
+            
+            secretNumber = number;
+            showMessage("Number set successfully! Now it's Player 2's turn.", "success");
+            player1Section.classList.add('hidden');
+            player2Section.classList.remove('hidden');
+            attempts = 0;
+            updateAttempts();
+            attemptsDiv.classList.remove('hidden');
+        });
+
+        // Submit a guess
+        submitGuessBtn.addEventListener('click', () => {
+            if (!gameActive) return;
+            
+            const guess = parseInt(guessInput.value);
+            
+            if (isNaN(guess) || guess < 1 || guess > 10) {
+                showMessage("Please enter a valid number between 1 and 10.", "error");
+                return;
+            }
+            
+            attempts++;
+            updateAttempts();
+            
+            if (guess === secretNumber) {
+                showMessage(`🎉 Congratulations! You guessed the number in ${attempts} attempts! 🎉`, "success");
+                player2Section.classList.add('hidden');
+                restartSection.classList.remove('hidden');
+                gameActive = false;
+            } else {
+                showMessage("😄 Haha! The number was not right. Try again!", "error");
+                guessInput.value = '';
+                guessInput.focus();
+                tryAgainSection.classList.remove('hidden');
+            }
+        });
+
+        // Restart game after correct guess
+        restartYesBtn.addEventListener('click', () => {
+            resetGame();
+            player1Section.classList.remove('hidden');
+            restartSection.classList.add('hidden');
+            messageDiv.classList.add('hidden');
+            attemptsDiv.classList.add('hidden');
+        });
+
+        restartNoBtn.addEventListener('click', () => {
+            showMessage("Thanks for playing! 👋", "info");
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 3000);
+            restartSection.classList.add('hidden');
+            player2Section.classList.add('hidden');
+        });
+
+        // Try again after wrong guess
+        tryAgainYesBtn.addEventListener('click', () => {
+            tryAgainSection.classList.add('hidden');
+            guessInput.focus();
+        });
+
+        tryAgainNoBtn.addEventListener('click', () => {
+            resetGame();
+            player1Section.classList.remove('hidden');
+            player2Section.classList.add('hidden');
+            tryAgainSection.classList.add('hidden');
+            messageDiv.classList.add('hidden');
+            attemptsDiv.classList.add('hidden');
+        });
+
+        // Helper functions
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.classList.remove('hidden');
+        }
+
+        function updateAttempts() {
+            attemptsDiv.textContent = `Attempts: ${attempts}`;
+        }
+
+        function resetGame() {
+            secretNumber = null;
+            attempts = 0;
+            gameActive = true;
+            secretNumberInput.value = '';
+            guessInput.value = '';
+        }
+
+        // Allow Enter key to submit
+        secretNumberInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                setNumberBtn.click();
+            }
+        });
+
+        guessInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitGuessBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
